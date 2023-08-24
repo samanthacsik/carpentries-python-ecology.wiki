@@ -26,7 +26,7 @@ Once all this is setup, you *shouldn't* need to do it again...hopefully?
 1. Go to [github.com](http://github.com/) and create a new repository — I called mine `carpentries-python-ecology`
 2. In VS Code, open a Terminal (Terminal > New Terminal), `cd` to where you’d like to clone your repository to (I’m saving mine to `~git/Python/`), then type `git clone <URL>` to clone repo
 
-# Part 3. Create a `requirements.txt` file:
+# Part 3. Create a `requirements.txt` file inside your project's repository:
 
 What is this? From the [pip documentation](https://pip.pypa.io/en/stable/reference/requirements-file-format/):
 >Requirements files serve as a list of items to be installed by pip, when using [pip install](https://pip.pypa.io/en/stable/cli/pip_install/#pip-install). Files that use this format are often called “pip requirements.txt files”, since requirements.txt is usually what these files are named (although, that is not a requirement).
@@ -36,7 +36,7 @@ Why create one? From this [Medium article](https://boscacci.medium.com/why-and-h
 >We generate and share requirements.txt files to make it easier for other developers to install the correct versions of the required Python libraries (or “packages”) to run the Python code we’ve written.
 
 1. Inside your newly cloned repo, use `touch requirements.txt` to create a `requirements.txt` file — this is where we’ll add all packages that we want to install to our virtual environment (this is helpful for reproducibility)
-2. Use [nano](https://www.nano-editor.org/) to open and edit the `requirements.txt` from the Terminal by first typing `nano requirements.text` -- this will open the file. Then copy/paste the following:
+2. Use [nano](https://www.nano-editor.org/) to open and edit the `requirements.txt` from the Terminal by first typing `nano requirements.text` -- this will open the file. Then add the following:
 
 ```
 jupyter
@@ -56,10 +56,10 @@ plotnine
 **Note 2:** At this point, I'm working in the VS Code Terminal, though it shouldn't matter.
 
 1. Install the `virtualenv` library by running `pip install virtualenv` in the Terminal -- I did this in my base (default) environment. You can tell that you're in your base environment if your Terminal looks something like this: `(base) Samanthas-MacBook-Air:carpentries-python-ecology samanthacsik$`
-2. In the Terminal, `cd` into the project folder (e.g. `/carpentries-python-ecology`), and run the following command: `python<version> -m venv <virtual-environment-name>` — specifically, mine looked like this: `python3 -m venv carpe`, where `carpe` is the name I'm assigning my new virtual environment. You should now see a new folder within your project folder with the name you gave your virtual environment (e.g. `carpentries-python-ecology/carpe`)
+2. In the Terminal, `cd` into the project folder (e.g. `/carpentries-python-ecology`), and run the following command: `python<version> -m venv <virtual-environment-name>` — specifically, mine looked like this: `python3 -m venv carpe`, where `carpe` is the name I'm assigning my new virtual environment. You should now see a new folder within your project folder with the name you gave your virtual environment (e.g. `carpentries-python-ecology/carpe/`)
 3. Activate your environment by running `source carpe/bin/activate` (you should now see `(carpe)` at the start of your line in the Terminal)
 4. Check to see which packages are installed in your venv by running `pip list` — you should see only 2 packages: `pip` and `setuptools`
 5. Install packages from `requirements.txt` by running `pip install -r requirements.txt` — after, run `pip list` again and see that there are lots of new packages in `carpe`
-6. [These directions](https://www.freecodecamp.org/news/how-to-setup-virtual-environments-in-python/) recommend adding your env/ (e.g. `carpe/`) folder to a `.gitignore` -- this is because it should be easily replicated in any environment using the `requirements.txt` file/ Create this by typing `touch .gitignore`. Use nano to open `.gitignore` by typing `nano .gitignore` then add `carpe/`.
-7. Save (`command` + `X` then `return), then add (`git add .`), commit (`git commit -m "message"`), push (`git push`) the updated `.gitignore` file
-7. To deactivate an environment, type `deactivate`
+6. [These directions](https://www.freecodecamp.org/news/how-to-setup-virtual-environments-in-python/) recommend adding your env/ folder (e.g. `carpe/`) to a `.gitignore` -- this is because it should be easily replicated in any environment using the `requirements.txt` file. Create this using the Terminal by typing `touch .gitignore`. Use nano to open `.gitignore` by typing `nano .gitignore` then add `carpe/`.
+7. Save (`command` + `X` then `return`), then add (`git add .`), commit (`git commit -m "message"`), push (`git push`) the updated `.gitignore` file
+7. To deactivate an environment, type `deactivate` -- once deactivated, you should see `(base)` at the start of each line in your Terminal (as opposed to `(carpe)`)
